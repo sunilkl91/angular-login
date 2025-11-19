@@ -1,0 +1,51 @@
+.container {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.toolbar {
+  margin-bottom: 20px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.nav-button {
+  margin-right: 8px;
+}
+
+.dashboard-card {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.welcome-content {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.welcome-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #667eea;
+  margin-bottom: 20px;
+}
+
+.welcome-content h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+.user-info {
+  font-size: 18px;
+  color: #666;
+}
+
+.user-info strong {
+  color: #667eea;
+  font-size: 20px;
+}
+

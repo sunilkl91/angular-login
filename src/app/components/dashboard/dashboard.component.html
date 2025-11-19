@@ -1,0 +1,27 @@
+<div class="container">
+  <mat-toolbar color="primary" class="toolbar">
+    <span>Dashboard</span>
+    <span class="spacer"></span>
+    <button mat-button routerLink="/list" class="nav-button">
+      <mat-icon>list</mat-icon>
+      View List
+    </button>
+    <button mat-raised-button color="warn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </mat-toolbar>
+
+  <mat-card class="dashboard-card">
+    <mat-card-content>
+      <div class="welcome-content">
+        <mat-icon class="welcome-icon">dashboard</mat-icon>
+        <h2>Welcome!</h2>
+        <p class="user-info">
+          You are logged in as: <strong>{{ userEmail }}</strong>
+        </p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

@@ -1,0 +1,53 @@
+<div class="container">
+  <mat-toolbar color="primary" class="toolbar">
+    <mat-icon>list</mat-icon>
+    <span>Items List</span>
+    <span class="spacer"></span>
+    <button mat-button routerLink="/dashboard" class="nav-button">
+      <mat-icon>dashboard</mat-icon>
+      Dashboard
+    </button>
+    <button mat-raised-button color="warn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Logout
+    </button>
+  </mat-toolbar>
+
+  <mat-card class="list-card">
+    <mat-card-content>
+      <app-loading-spinner *ngIf="loading$ | async"></app-loading-spinner>
+
+      <div *ngIf="error$ | async as error" class="error-container">
+        <mat-icon color="warn" class="error-icon">error</mat-icon>
+        <p class="error-message">Error: {{ error }}</p>
+      </div>
+
+      <div *ngIf="!(loading$ | async) && !(error$ | async)">
+        <div *ngIf="(items$ | async)?.length === 0" class="empty-state">
+          <mat-icon class="empty-icon">inbox</mat-icon>
+          <p>No items found.</p>
+        </div>
+
+        <mat-list *ngIf="(items$ | async)?.length! > 0">
+          <mat-list-item *ngFor="let item of items$ | async" class="list-item">
+            <div class="item-content">
+              <!-- <div class="avatar-container">
+                <div class="avatar-placeholder">
+                  {{ getInitials(item) }}
+                </div>
+              </div> -->
+              <div class="item-details">
+                <h3 class="item-name">{{ item.name }}</h3>
+                <p class="item-description">
+                  <mat-icon class="description-icon">description</mat-icon>
+                  <span>{{ item.description }}</span>
+                </p>
+              </div>
+            </div>
+          </mat-list-item>
+        </mat-list>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
